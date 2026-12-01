@@ -77,10 +77,9 @@ fn try_generate() -> Result<(), GenerateError> {
 
     let days = discover(&crate_root)?
         .into_iter()
-        .map(|DayFile { puzzle, path }| {
+        .map(|DayFile { puzzle, .. }| {
             Ok(DayModule {
                 puzzle,
-                path,
                 examples: examples::load(&crate_root, puzzle)?,
             })
         })
@@ -92,8 +91,6 @@ fn try_generate() -> Result<(), GenerateError> {
 /// Everything generated for one day.
 struct DayModule {
     puzzle: PuzzleId,
-    /// Relative to the crate root.
-    path: Utf8PathBuf,
     examples: Vec<Example>,
 }
 

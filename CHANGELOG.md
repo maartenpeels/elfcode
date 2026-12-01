@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The project follows [Se
 
 ## Unreleased
 
+### Fixed
+
+- rust-analyzer now finds day files, so they get IDE support instead of an `unlinked-file` warning.
+
+## 0.1.0 - 2026-11-13
+
 The first release.
 
 ### Added
