@@ -3,16 +3,16 @@ resolver = "3"
 members = ["crates/*", "examples/*"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
 repository = "https://github.com/maartenpeels/elfcode"
 
 [workspace.dependencies]
-elfcode = { version = "=0.1.1", path = "crates/elfcode" }
-elfcode-build = { version = "=0.1.1", path = "crates/elfcode-build" }
-elfcode-core = { version = "=0.1.1", path = "crates/elfcode-core" }
+elfcode = { version = "=0.1.2", path = "crates/elfcode" }
+elfcode-build = { version = "=0.1.2", path = "crates/elfcode-build" }
+elfcode-core = { version = "=0.1.2", path = "crates/elfcode-core" }
 
 anyhow = "1.0"
 camino = { version = "1.2", features = ["serde1"] }

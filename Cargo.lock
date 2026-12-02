@@ -93,7 +93,7 @@ dependencies = [
 
 [[package]]
 name = "cargo-elfcode"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "camino",
@@ -248,7 +248,7 @@ checksum = "7bd50d24b1b75aa817bb0339cb9f2e0e664bdfab1e160a69a0fda9145b77fab2"
 
 [[package]]
 name = "elfcode"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "camino",
@@ -259,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "elfcode-build"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "camino",
  "elfcode-core",
@@ -271,7 +271,7 @@ dependencies = [
 
 [[package]]
 name = "elfcode-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "camino",
  "serde",
@@ -307,7 +307,7 @@ dependencies = [
 
 [[package]]
 name = "example-solutions"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "camino",
  "elfcode",
