@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- `cargo elfcode test` to check one day against its examples.
+
 ## 0.1.1 - 2026-12-01
 
 ### Fixed

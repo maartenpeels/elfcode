@@ -128,7 +128,7 @@ Each example becomes one test per part it gives an answer for, run by plain `car
 test y2026::day03_examples::example_1::part1 ... ok
 ```
 
-- `cargo test day03` runs one day.
+- `cargo elfcode test 3` runs one day's examples; add `--year 2024` for another event.
 - A wrong answer shows what was expected and what came out.
 - Use `'''` literal strings, so the input keeps its whitespace exactly.
 - An answer is text or a whole number. An example without any answer is a build error.

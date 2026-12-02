@@ -68,7 +68,8 @@ fn day_items(day: &DayModule) -> String {
     let body = format!("use super::day{number:02}::Day{number:02} as Day;\n\n{examples}");
 
     format!(
-        "{declaration}#[cfg(test)]\nmod day{number:02}_examples {{\n{}}}\n",
+        "{declaration}#[cfg(test)]\nmod {} {{\n{}}}\n",
+        layout::examples_module(day.puzzle.day()),
         indent(&body)
     )
 }
