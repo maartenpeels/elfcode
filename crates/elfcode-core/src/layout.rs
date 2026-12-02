@@ -7,7 +7,7 @@
 
 use camino::Utf8PathBuf;
 
-use crate::PuzzleId;
+use crate::{Day, PuzzleId};
 
 pub const SRC_DIR: &str = "src";
 pub const DATA_DIR: &str = "data";
@@ -46,6 +46,20 @@ pub fn examples_file(puzzle: PuzzleId) -> Utf8PathBuf {
     puzzle_dir(puzzle).join(EXAMPLES_FILE)
 }
 
+/// The module, inside its year module, that holds a day's generated example
+/// tests, like `day03_examples`.
+#[must_use]
+pub fn examples_module(day: Day) -> String {
+    format!("day{day:02}_examples")
+}
+
+/// A `cargo test` filter that selects one day's example tests and no others,
+/// like `y2026::day03_examples::`.
+#[must_use]
+pub fn examples_test_filter(puzzle: PuzzleId) -> String {
+    format!("y{}::{}::", puzzle.year(), examples_module(puzzle.day()))
+}
+
 /// The log of answers sent to the site. Kept in version control: it holds
 /// the star status and the guardrail history, and no puzzle text.
 #[must_use]
@@ -73,6 +87,7 @@ mod tests {
 
         assert_eq!(source_file(puzzle), "src/y2026/day03.rs");
         assert_eq!(examples_file(puzzle), "data/2026/03/examples.toml");
+        assert_eq!(examples_test_filter(puzzle), "y2026::day03_examples::");
     }
 
     #[test]

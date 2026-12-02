@@ -30,6 +30,8 @@ pub enum Command {
     Scaffold(ScaffoldArgs),
     /// Run a day against its puzzle input
     Run(RunArgs),
+    /// Check a day against the examples in its examples.toml
+    Test(TestArgs),
 }
 
 #[derive(Debug, Args)]
@@ -70,6 +72,12 @@ impl PuzzleArgs {
 
 #[derive(Debug, Args)]
 pub struct ScaffoldArgs {
+    #[command(flatten)]
+    pub puzzle: PuzzleArgs,
+}
+
+#[derive(Debug, Args)]
+pub struct TestArgs {
     #[command(flatten)]
     pub puzzle: PuzzleArgs,
 }
@@ -167,6 +175,18 @@ mod tests {
         };
         assert_eq!(args.puzzle.day, Day::new(7).unwrap());
         assert_eq!(args.puzzle.year, Some(Year::new(2015).unwrap()));
+    }
+
+    #[test]
+    fn test_takes_a_day_and_a_year() {
+        let command = parse(&["test", "4", "--year", "2024"]).unwrap();
+
+        let Command::Test(args) = command else {
+            panic!("parsed as {command:?}");
+        };
+        assert_eq!(args.puzzle.day, Day::new(4).unwrap());
+        assert_eq!(args.puzzle.year, Some(Year::new(2024).unwrap()));
+        assert!(parse(&["test"]).is_err());
     }
 
     #[test]

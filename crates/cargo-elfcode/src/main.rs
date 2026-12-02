@@ -73,6 +73,10 @@ fn dispatch(command: Command) -> anyhow::Result<()> {
             let output = commands::run::execute(&args, &data, &harness)?;
             print!("{output}");
         }
+        Command::Test(args) => {
+            let project = Project::locate()?;
+            commands::test::execute(&args, &project, event::eastern_date(Timestamp::now()))?;
+        }
     }
 
     Ok(())
